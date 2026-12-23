@@ -73,7 +73,7 @@ export function Updates({ s, send, ask }: Panel) {
 						</button>
 					)}
 					<a
-						href="https://github.com/traidy2222/sixm/releases/latest"
+						href="https://git.gtahub.st/FasterMP/FasterMP/src/branch/main/docs/UPDATES.md"
 						target="_blank"
 						rel="noreferrer"
 					>
@@ -89,7 +89,7 @@ export function Updates({ s, send, ask }: Panel) {
 						checked={p.notify}
 						onChange={(e) => patch({ notify: e.target.checked })}
 					/>
-					{t("Check GitHub hourly and notify in sidebar")}
+					{t("Check hourly and notify in sidebar")}
 				</label>
 				<label className="check">
 					<input
@@ -145,7 +145,7 @@ export function Updates({ s, send, ask }: Panel) {
 						</label>
 						<small>
 							{t(
-								"Checks GitHub every five minutes from the scheduled time until restart or midnight UTC.",
+								"Checks every five minutes from the scheduled time until restart or midnight UTC.",
 							)}
 						</small>
 						{s.auto_update && (

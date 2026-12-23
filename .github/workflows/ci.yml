@@ -24,31 +24,17 @@ jobs:
       - run: cargo clippy --locked --all-targets -- -D warnings
       - run: cargo test --locked
       - run: cargo build --locked --release
-      - name: Fetch stock SixM build 191 for installer verification
+      - name: Fetch stock FasterMP build 199 for installer verification
         if: runner.os != 'macOS'
-        uses: actions/checkout@v7
-        with:
-          repository: traidy2222/sixm
-          ref: 28f5469c54c106a61714d628d678f08ec5fd928b
-          persist-credentials: false
-          path: upstream
+        shell: bash
+        run: |
+          git clone --quiet --depth 1 --branch build-199-source https://git.gtahub.st/FasterMP/FasterMP.git upstream
+          test "$(git -C upstream rev-parse HEAD)" = 5d596d1db03c71c6563ce9f563a884ab39e306d7
       - name: Build test server
         if: runner.os != 'macOS'
         working-directory: upstream
         run: cargo build --locked -p sixm-server
-      - name: Fetch stock SixM build 192 for native JSON verification
-        if: runner.os != 'macOS'
-        uses: actions/checkout@v7
-        with:
-          repository: traidy2222/sixm
-          ref: 8ec6718187820710f8e29fbfbd236937ed0bab04
-          persist-credentials: false
-          path: upstream-native
-      - name: Build native JSON test server
-        if: runner.os != 'macOS'
-        working-directory: upstream-native
-        run: cargo build --locked -p sixm-server
-      - name: Exercise portable installer with SixM builds 191 and 192
+      - name: Exercise portable installer with build 199
         if: runner.os != 'macOS'
         shell: bash
         run: |
@@ -58,8 +44,7 @@ jobs:
           mkdir bundles
           export TEST_INSTALLER="bundles/SixAdmin-$RUNNER_OS-x64$suffix"
           cp "target/release/sixadmin$suffix" "$TEST_INSTALLER"
-          python -u tests/live.py "upstream/target/debug/sixm-server$suffix" --legacy
-          python -u tests/live.py "upstream-native/target/debug/sixm-server$suffix" --native
+          python -u tests/live.py "upstream/target/debug/sixm-server$suffix" --native
           cd bundles
           sha256sum SixAdmin-* > "$RUNNER_OS.sha256"
       - name: Save tested installers

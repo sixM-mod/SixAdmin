@@ -1,6 +1,6 @@
 # SixAdmin
 
-Self-hosted local dashboard for [SixM](https://github.com/traidy2222/sixm). Start a server, see who is online, act on a report and restart a resource from the same browser window. Independent community project. Preview for SixM builds 191 and 192.
+Self-hosted local dashboard for SixM servers, now called [FasterMP](https://git.gtahub.st/FasterMP/FasterMP). Start a server, see who is online, act on a report and restart a resource from the same browser window. Independent community project. Tested with build 199. The server program is still called `sixm-server`, and SixM below means FasterMP.
 
 [Download preview installers](https://github.com/sixM-mod/SixAdmin/releases) · [Build from source](#build) · [Run locally](#run) · [Test coverage](docs/verification.md) · [Report an issue](https://github.com/sixM-mod/SixAdmin/issues)
 
@@ -24,7 +24,7 @@ Setup refuses to replace an existing binary. For updates stop SixM, exit SixAdmi
 
 ## New in 0.4 preview
 
-Use [SixM build 192](https://github.com/traidy2222/sixm/releases/tag/p11.197) for all five features. Back up the entire installation with both processes stopped before upgrading. The panel adds two tables to its own database. For existing companion installations, move the backed-up `resources/sixadmin` folder outside `resources`, then install companion 1.1 from **Server** while SixM is stopped. Merge any local customizations separately. The installer refuses to overwrite an existing folder.
+Use build 192 or newer for all five features. [Download the current server](https://fastermp.app/download). Back up the entire installation with both processes stopped before upgrading. The panel adds two tables to its own database. For existing companion installations, move the backed-up `resources/sixadmin` folder outside `resources`, then install companion 1.1 from **Server** while SixM is stopped. Merge any local customizations separately. The installer refuses to overwrite an existing folder.
 
 - **Live map** shows players on a scaled coordinate grid per zone. Select a marker or list entry to use player actions. Companion positions arrive about every two seconds and expire after six seconds. The panel keeps them in memory. Running the resource outside SixAdmin can expose coordinates and reports in raw server logs.
 - **Reports** accepts `/report <message>` from players, up to 240 bytes every 30 seconds. Operators and moderators can claim a report, add internal notes and reopen closed reports. The owner or an operator can release or close it. The panel shows the oldest 100 open reports, 50 most recently created closed reports and the latest 25 changes per report. Older records remain in the database.
@@ -193,7 +193,7 @@ The activity log records operator requests processed by the supervisor and lifec
 
 Use a trusted, single-user host and local browser. The native HTTP listener binds to IPv4 loopback. The Compose example publishes the panel to host loopback. Keep all administration routes private. See the [public route allowlist](docs/integrations.md#public-status) before configuring a proxy. Cookies are host-scoped across ports. Only run trusted local services, server binaries and resources. Use separate browser profiles and avoid sharing accounts.
 
-SixAdmin launches SixM in its own directory, reads stdout/stderr and sends allowlisted commands over stdin. Status is streamed over server-sent events. A command acknowledgement means it was sent. Check the console for the actual SixM result. On [SixM build 192](https://github.com/traidy2222/sixm/releases/tag/p11.197), **Native JSON** indicates that SixAdmin reads structured player and resource reports from the console. Stock build 191 uses English console output, which can change across builds. Both modes poll and may lag. Player selection checks the most recent ID and short key, but SixM can change between sampling and execution. Check the current target. Ordinary restarts relaunch the same executable. The SixM updater runs on **Check and restart** and on eligible weekly or daily restarts with automatic updates enabled. Scheduled messages use the chat resource. One-off timers live only in memory.
+SixAdmin launches SixM in its own directory, reads stdout/stderr and sends allowlisted commands over stdin. Status is streamed over server-sent events. A command acknowledgement means it was sent. Check the console for the actual SixM result. On build 192 and newer, **Native JSON** indicates that SixAdmin reads structured player and resource reports from the console. Stock build 191 uses English console output, which can change across builds. Both modes poll and may lag. Player selection checks the most recent ID and short key, but SixM can change between sampling and execution. Check the current target. Ordinary restarts relaunch the same executable. The SixM updater runs on **Check and restart** and on eligible weekly or daily restarts with automatic updates enabled. Scheduled messages use the chat resource. One-off timers live only in memory.
 
 The console accepts `help`, `rules`, `world`, `who`, `check`, `refresh`, `admin`, `say`, `announce`, `bans [after]`, `unban <number>`, `whitelist [on|off|refused|<after>|remove <number>]` and `start|stop|restart|ensure <resource>`. Use Players for kicks, bans and invitations. The panel answers `players` and `resources` from its latest snapshot. Use the dedicated Players and Server controls for admin grants and updates. Shell commands and direct database operations are unavailable.
 
@@ -221,13 +221,10 @@ cargo test --locked
 cargo build --locked --release
 ```
 
-For the live test, install Python 3 and (on macOS or Linux) pgrep, stop any local SixAdmin instance and free TCP 34120 and UDP 39148. Build [SixM 192](https://github.com/traidy2222/sixm/tree/8ec6718187820710f8e29fbfbd236937ed0bab04) or [SixM 191](https://github.com/traidy2222/sixm/tree/28f5469c54c106a61714d628d678f08ec5fd928b) with `cargo build --locked -p sixm-server` in the upstream checkout. Run this from SixAdmin:
+For the live test, install Python 3 and (on macOS or Linux) pgrep, stop any local SixAdmin instance and free TCP 34120 and UDP 39148. Build [FasterMP 199](https://git.gtahub.st/FasterMP/FasterMP/src/tag/build-199-source) with `cargo build --locked -p sixm-server` in the upstream checkout. Run this from SixAdmin:
 
 ```sh
-# Build 192
 python3 tests/live.py /path/to/sixm/target/debug/sixm-server --native
-# Build 191
-python3 tests/live.py /path/to/sixm/target/debug/sixm-server --legacy
 ```
 
 The test copies the supplied executable into a disposable directory, creates a fresh configuration, connects SixM headless clients, exercises moderation and resource controls, checks scheduled backup and restore, and on Unix kills the test child to verify recovery. It never uses the original server directory for data.

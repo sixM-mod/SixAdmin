@@ -64,14 +64,14 @@ const labels: Record<string, string> = {
 	"No server package for this platform": "Kein Serverpaket für diese Plattform",
 	"Weekly updates": "Wöchentliche Updates",
 	"Check without restart": "Ohne Neustart prüfen",
-	"Check GitHub hourly and notify in sidebar":
-		"GitHub stündlich prüfen und in der Seitenleiste benachrichtigen",
+	"Check hourly and notify in sidebar":
+		"Stündlich prüfen und in der Seitenleiste benachrichtigen",
 	"Install newer server builds automatically":
 		"Neuere Serverversionen automatisch installieren",
 	"Wait for an empty server until midnight UTC":
 		"Bis Mitternacht UTC auf einen leeren Server warten",
-	"Checks GitHub every five minutes from the scheduled time until restart or midnight UTC.":
-		"Prüft GitHub ab dem Termin alle fünf Minuten bis zum Neustart oder bis Mitternacht UTC.",
+	"Checks every five minutes from the scheduled time until restart or midnight UTC.":
+		"Prüft ab dem Termin alle fünf Minuten bis zum Neustart oder bis Mitternacht UTC.",
 	"Daily restart updates are also enabled in Operations and run independently.":
 		"Updates bei täglichen Neustarts sind ebenfalls aktiv und laufen unabhängig davon.",
 	"Update log": "Updateprotokoll",

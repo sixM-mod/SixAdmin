@@ -47,7 +47,7 @@ pub async fn check() -> Option<(u64, bool)> {
         .user_agent("SixAdmin")
         .build()
         .ok()?
-        .get("https://github.com/traidy2222/sixm/releases/latest/download/update.json")
+        .get("https://fastermp.app/downloads/update.json")
         .send()
         .await
         .ok()?

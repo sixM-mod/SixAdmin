@@ -204,7 +204,7 @@ def exercise():
     command("start bug")
     until(lambda s: any(r["name"] == "bug" and r["running"] for r in s["resources"]))
     command("restart bug")
-    logged("bug 1.0 restarted")
+    logged("bug 1.1 restarted")
     print("PASS login, origin, command restrictions, start and resources")
     action("restart", "60")
     logged("server: Server restart in 60 seconds")
@@ -236,7 +236,7 @@ def exercise():
         assert len(closed["reports"][0]["events"])==3
         assert not any("[sixadmin] SA4 " in line for _,line in closed["logs"])
         action("report","reopen",rid)
-        print("PASS Build 192 tag, positions, report lifecycle, deaths and respawns")
+        print("PASS native tag, positions, report lifecycle, deaths and respawns")
     assert json.load(request("/api/archive?kind=24h"))
     public=json.load(request("/api/status"))
     assert not public["durations"] and not public["players"] and not public["invite"] and not public["fingerprint"] and "logs" not in public

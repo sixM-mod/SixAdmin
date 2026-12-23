@@ -890,7 +890,7 @@ impl Manager {
     fn check_release(&mut self) {
         self.s.release.checking = true;
         self.check_task = Some(tokio::spawn(ext::check()));
-        self.s.log("SixM update: checking GitHub release manifest");
+        self.s.log("SixM update: checking release manifest");
     }
     async fn maintenance(&mut self, t: u64) -> io::Result<()> {
         if t.is_multiple_of(2) {

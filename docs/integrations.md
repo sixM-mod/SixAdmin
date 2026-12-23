@@ -58,4 +58,4 @@ Starting a configured Discord worker registers individual commands in that guild
 - `/whitelist` uses the requesting member's Discord ID and role. The panel looks up the key locally. This is an invitation at request time. Removing a role does not revoke a previous SixM invitation. To revoke it, remove the association, remove the invitation by record number and disconnect the player if appropriate.
 - Keep the stock moderation resource enabled. The worker reports whether a request reached the panel. SixM decides whether to accept it.
 
-For the underlying interfaces see [SixM invitations](https://github.com/traidy2222/sixm/blob/28f5469c54c106a61714d628d678f08ec5fd928b/docs/hosting/admin.md#invitations) and the [discord.py interaction API](https://discordpy.readthedocs.io/en/stable/interactions/api.html).
+For the underlying interfaces see [SixM invitations](https://git.gtahub.st/FasterMP/FasterMP/src/tag/build-199-source/docs/hosting/admin.md#invitations) and the [discord.py interaction API](https://discordpy.readthedocs.io/en/stable/interactions/api.html).

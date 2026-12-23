@@ -18,7 +18,7 @@ A graphical game client, remote players, a Windows desktop session and long-runn
 
 ## Recovery and status preview
 
-On Apple Silicon, the live suite passed with both stock build 191 and [the proposed JSON commands](https://github.com/traidy2222/sixm/pull/240) at c065fe9. The patched server also passed on Linux ARM64. Each run restored a SQLite fixture, checked the pre-restore recovery point, rejected a modified backup and reconnected a headless client. The JSON commands cover player and resource listings only.
+On Apple Silicon, the live suite passed with both stock build 191 and the proposed JSON commands at c065fe9. The patched server also passed on Linux ARM64. Each run restored a SQLite fixture, checked the pre-restore recovery point, rejected a modified backup and reconnected a headless client. The JSON commands cover player and resource listings only.
 
 An operator also created, verified and restored a snapshot in Chromium. A local configuration edit disappeared after restore and a pre-restore entry appeared. Restarting showed Native JSON and disabled the backup controls. The recovery page fit a 390-pixel viewport. Power-loss recovery and large datasets remain untested.
 
@@ -38,6 +38,10 @@ Run the optional worker tests with `python -m unittest integrations.test_bridge`
 
 ## 0.4 preview
 
-The native suite runs against Build 192 at `8ec6718187820710f8e29fbfbd236937ed0bab04`. On Apple Silicon a walking bot submitted a report, died and respawned. The test checked the streamed position, report assignment, notes, closure and reopening, role filters, player timeline, saved admin tag and database isolation. The server accepted the configuration. Tests use the locally compiled release source and headless clients.
+The native suite ran against Build 192 at `8ec6718187820710f8e29fbfbd236937ed0bab04`. On Apple Silicon a walking bot submitted a report, died and respawned. The test checked the streamed position, report assignment, notes, closure and reopening, role filters, player timeline, saved admin tag and database isolation. The server accepted the configuration. Tests use the locally compiled release source and headless clients.
 
 In Chromium with two local bots, an operator previewed and saved a Staff tag, started the server, selected a player on the zone grid, opened the player timeline and assigned, annotated and closed a report. Stopping the autostart resource `bug` changed health from 20/20 to 19/20 and identified the stopped resource. The new views fit at 390 CSS pixels. In-game rendering of nameplates and chat, interactive gameplay and high player counts remain unverified.
+
+## FasterMP build 199
+
+SixM was renamed FasterMP in December 2026 and moved to [its own Git server](https://git.gtahub.st/FasterMP/FasterMP/src/tag/build-199-source). The commits of builds 191 and 192 named above are no longer public, so CI now builds tag `build-199-source`. The native suite passed against it on Apple Silicon on 23 December 2026. The console format of build 191 is still supported but no longer tested.
